@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบนำเสนอข้อตกลงในการพัฒนางาน (PA 2570) — นายศรัณย์ กมลแย้มเสรี</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #064e3b;
+      --emerald-mid: #047857;
+      --emerald-bright: #10b981;
+      --gold-accent: #d97706;
+    }
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', 'Inter', sans-serif;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 48%, #047857 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .tab-btn.active {
+      background-color: #064e3b;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+    }
+    .presentation-mode .edit-only {
+      display: none !important;
+    }
+    .presentation-mode main {
+      max-width: 1120px;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl hero-gradient flex items-center justify-center text-white font-heading font-bold text-sm shadow shrink-0">
+            PA
+          </div>
+          <div class="min-w-0">
+            <div class="font-heading font-semibold text-slate-900 text-sm sm:text-base truncate">
+              PA 2570 • ครูศรัณย์ กมลแย้มเสรี
+            </div>
+            <div class="text-xs text-slate-500 truncate">
+              กลุ่มสาระการเรียนรู้ศิลปะ • โรงเรียนประณีตวิทยาคม
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+          <button type="button" data-section="overview" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">ภาพรวม</button>
+          <button type="button" data-section="workload" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">ภาระงาน</button>
+          <button type="button" data-section="standards" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">มาตรฐานตำแหน่ง (15)</button>
+          <button type="button" data-section="challenge" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">ประเด็นท้าทาย</button>
+          <button type="button" data-section="evaluation" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">ประเมินตนเอง</button>
+          <button type="button" data-section="drive" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">ฐานข้อมูล Drive</button>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="presentation-toggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs sm:text-sm font-medium transition">
+            <i data-lucide="presentation" class="w-4 h-4"></i>
+            <span id="presentation-toggle-label" class="hidden sm:inline">โหมดนำเสนอ</span>
+          </button>
+          <button type="button" id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="เปิดเมนู">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <button type="button" data-section="overview" class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">ภาพรวม</button>
+      <button type="button" data-section="workload" class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">ภาระงานสอนและงานสนับสนุน</button>
+      <button type="button" data-section="standards" class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">ส่วนที่ 1: มาตรฐานตำแหน่ง (15 ตัวชี้วัด)</button>
+      <button type="button" data-section="challenge" class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">ส่วนที่ 2: ประเด็นท้าทาย (Game Mechanics + PLC)</button>
+      <button type="button" data-section="evaluation" class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">ระบบประเมินตนเอง (3 องค์ประกอบ 100 คะแนน)</button>
+      <button type="button" data-section="drive" class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">ฐานข้อมูล Google Drive & Sheets</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== SECTION 1: OVERVIEW ==================== -->
+    <section id="section-overview" class="app-section fade-in space-y-6">
+      <!-- Hero Banner -->
+      <div class="hero-gradient rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-16 w-64 h-64 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-medium">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>แบบข้อตกลงในการพัฒนางาน (Performance Agreement: PA) ประจำปีงบประมาณ พ.ศ. 2570</span>
+            </div>
+            <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+              นายศรัณย์ กมลแย้มเสรี
+            </h1>
+            <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+              ตำแหน่ง <strong>ครู</strong> (ยังไม่มีวิทยฐานะ • ระดับการปฏิบัติที่คาดหวัง: <span class="text-amber-300 font-semibold">ปรับประยุกต์</span>)<br />
+              กลุ่มสาระการเรียนรู้ศิลปะ • โรงเรียนประณีตวิทยาคม • สังกัดสำนักงานเขตพื้นที่การศึกษามัธยมศึกษาจันทบุรี ตราด
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <a href="https://drive.google.com/drive/folders/1ZVyub1vYC-qCSE50xIgC0G5pkcY0lbzM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-semibold text-sm hover:bg-emerald-50 transition shadow">
+                <i data-lucide="folder-open" class="w-4 h-4"></i>
+                เปิดโฟลเดอร์ฐานข้อมูล PA (Drive)
+              </a>
+              <a href="https://docs.google.com/spreadsheets/d/1ywSkVzBMqOlao5mKL143N981UKlesytMSjW_XfG3GK8/edit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/80 border border-emerald-400/40 text-white font-semibold text-sm hover:bg-emerald-600 transition">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+                เปิดสเปรดชีตฐานข้อมูล PA
+              </a>
+            </div>
+          </div>
+
+          <!-- Official Memo Metadata Card -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 sm:p-5 text-sm space-y-2.5 lg:w-80 shrink-0">
+            <div class="flex items-center justify-between text-emerald-200 text-xs font-medium border-b border-white/15 pb-2">
+              <span>ข้อมูลการอนุมัติข้อตกลง</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-100">อนุมัติแล้ว</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-emerald-200">รอบประเมิน:</span>
+              <span class="font-medium text-right">1 ต.ค. 2569 – 30 ก.ย. 2570</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-emerald-200">บันทึกข้อความ:</span>
+              <span class="font-medium text-right">ที่ บค.0257/2569</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-emerald-200">วันที่เสนอ:</span>
+              <span class="font-medium text-right">25 ตุลาคม 2569</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-emerald-200">ผู้อนุมัติ:</span>
+              <span class="font-medium text-right">นางสาวสุรภา เอื้อนไธสง</span>
+            </div>
+            <div class="pt-2 border-t border-white/15 text-xs text-emerald-100 italic">
+              “ทราบ / ขอให้ดำเนินการตามข้อตกลงในการพัฒนางาน และมุ่งเน้นผลลัพธ์ให้เกิดกับผู้เรียนอย่างเป็นรูปธรรม”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">ชั่วโมงสอนตามตาราง</span>
+            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="mt-3 font-heading text-2xl font-bold text-slate-900">20 ชม./สัปดาห์</div>
+          <div class="text-xs text-slate-500 mt-1">รวมภาระงานทั้งหมด 31 ชม./สัปดาห์ (ทั้ง 2 ภาคเรียน)</div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">มาตรฐานตำแหน่งครู</span>
+            <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="mt-3 font-heading text-2xl font-bold text-slate-900">3 ด้าน 15 ตัวชี้วัด</div>
+          <div class="text-xs text-slate-500 mt-1">ระดับปรับประยุกต์ • คะแนนเต็ม 60 คะแนน</div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">เป้าหมายผลสัมฤทธิ์ ม.3</span>
+            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+              <i data-lucide="target" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="mt-3 font-heading text-2xl font-bold text-slate-900">≥ 80% เกรด 3.00+</div>
+          <div class="text-xs text-slate-500 mt-1">ประเด็นท้าทาย Game Mechanics + PLC (ศ23101/ศ23102)</div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">ความพร้อมเอกสารหลักฐาน</span>
+            <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="mt-3 font-heading text-2xl font-bold text-slate-900" id="overview-readiness-pct">0%</div>
+          <div class="w-full bg-slate-100 rounded-full h-2 mt-2 overflow-hidden">
+            <div id="overview-readiness-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-xs text-slate-500 mt-1" id="overview-readiness-count">เช็กแล้ว 0 / 20 รายการหลักฐาน</div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Cards for Committee Presentation Flow -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-heading text-lg font-bold text-slate-900">โครงสร้างการนำเสนอต่อคณะกรรมการประเมิน (10–15 นาที)</h2>
+            <p class="text-sm text-slate-500">คลิกเลือกแต่ละส่วนเพื่อนำเสนอผลการปฏิบัติงานและเปิดดูหลักฐานเชิงประจักษ์ใน Google Drive</p>
+          </div>
+          <span class="text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+            มุ่งเน้นผลลัพธ์ผู้เรียน (Outcomes)
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" data-jump="standards" class="jump-card text-left p-5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:shadow-md transition group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">ส่วนที่ 1 (60 คะแนน)</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-base">มาตรฐานตำแหน่ง 15 ตัวชี้วัด</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              การจัดการเรียนรู้ (8 ข้อ), ส่งเสริมและสนับสนุน (4 ข้อ) และพัฒนาตนเองและวิชาชีพ (3 ข้อ) พร้อมรายการเช็กหลักฐาน
+            </p>
+          </button>
+
+          <button type="button" data-jump="challenge" class="jump-card text-left p-5 rounded-xl border border-slate-200 hover:border-amber-400 hover:shadow-md transition group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md">ส่วนที่ 2 (20 คะแนน)</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-base">ประเด็นท้าทาย Game Mechanics + PLC</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              ยกระดับผลสัมฤทธิ์ศิลปะ ชั้น ม.3 ด้วยกลไกเกม 4 ด้าน ผ่านวงจรคุณภาพ PDCA และวงสนทนา PLC ตลอด 2 ภาคเรียน
+            </p>
+          </button>
+
+          <button type="button" data-jump="evaluation" class="jump-card text-left p-5 rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">แบบประเมิน 100 คะแนน</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition"></i>
+            </div>
+            <h3 class="font-heading font-semibold text-slate-900 text-base">ระบบคำนวณผลประเมินตนเอง</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              คำนวณคะแนนครบทั้ง 3 องค์ประกอบตามแบบประเมิน ก.ค.ศ. พร้อมสรุประดับคุณภาพ (ดีเด่น–ปรับปรุง) และส่งออก CSV
+            </p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: WORKLOAD ==================== -->
+    <section id="section-workload" class="app-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-heading text-2xl font-bold text-slate-900">ภาระงานตามที่ ก.ค.ศ. กำหนด</h2>
+          <p class="text-sm text-slate-600">ครอบคลุมชั่วโมงสอนตามตารางสอนและงานสนับสนุนตลอด 2 ภาคเรียน (ปีงบประมาณ พ.ศ. 2570)</p>
+        </div>
+        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start sm:self-auto">
+          <button type="button" data-semester="2569_2" class="semester-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-emerald-900 shadow-sm">
+            ภาคเรียนที่ 2 / 2569
+          </button>
+          <button type="button" data-semester="2570_1" class="semester-btn px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+            ภาคเรียนที่ 1 / 2570
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Subjects Table -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/60">
+            <h3 class="font-heading font-semibold text-slate-900" id="workload-table-title">ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</h3>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">รวม 20 ชม./สัปดาห์</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs uppercase">
+                <tr>
+                  <th class="px-5 py-3">หมวด / รายวิชา</th>
+                  <th class="px-5 py-3">รหัสวิชา</th>
+                  <th class="px-5 py-3">ระดับชั้น</th>
+                  <th class="px-5 py-3 text-right">ชม./สัปดาห์</th>
+                </tr>
+              </thead>
+              <tbody id="workload-tbody" class="divide-y divide-slate-100"></tbody>
+              <tfoot class="bg-emerald-50/70 font-semibold text-emerald-900 border-t border-emerald-200">
+                <tr>
+                  <td colspan="3" class="px-5 py-3">รวมชั่วโมงสอนตามตารางสอน (ข้อ 1.1)</td>
+                  <td class="px-5 py-3 text-right">20 ชม.</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Chart + Support Workload -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h3 class="font-heading font-semibold text-slate-900 text-base mb-1">สัดส่วนภาระงานรายสัปดาห์</h3>
+            <p class="text-xs text-slate-500 mb-4">รวมภาระงานทั้งหมด 31 ชั่วโมง/สัปดาห์</p>
+            <div class="relative h-64">
+              <canvas id="workloadChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="font-heading font-semibold text-slate-900 text-sm">งานสนับสนุนและพัฒนาสถานศึกษา (11 ชม./สัปดาห์)</h3>
+            <div class="flex items-center justify-between text-sm py-2 border-b border-slate-100">
+              <span class="text-slate-600">1.2 งานส่งเสริมฯ (ชุมชน PLC)</span>
+              <span class="font-bold text-emerald-700">5 ชม.</span>
+            </div>
+            <div class="flex items-center justify-between text-sm py-2 border-b border-slate-100">
+              <span class="text-slate-600">1.3 พัฒนาคุณภาพฯ (ฝ่ายบริหารทั่วไป)</span>
+              <span class="font-bold text-teal-700">5 ชม.</span>
+            </div>
+            <div class="flex items-center justify-between text-sm py-2">
+              <span class="text-slate-600">1.4 นโยบายและจุดเน้น (ทักษะอาชีพ)</span>
+              <span class="font-bold text-amber-700">1 ชม.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: 15 STANDARDS ==================== -->
+    <section id="section-standards" class="app-section hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">ส่วนที่ 1: องค์ประกอบที่ 1 ตอนที่ 1 (60 คะแนน)</span>
+          <h2 class="font-heading text-2xl font-bold text-slate-900 mt-1">มาตรฐานตำแหน่งครู 3 ด้าน 15 ตัวชี้วัด</h2>
+          <p class="text-sm text-slate-600">ระดับการปฏิบัติที่คาดหวัง: <strong>ปรับประยุกต์</strong> • ติ๊กเช็กหลักฐานที่จัดเตรียมแล้ว (บันทึกอัตโนมัติในเครื่อง)</p>
+        </div>
+        <div class="w-full md:w-72">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="standards-search" placeholder="ค้นหาตัวชี้วัด งาน หรือหลักฐาน..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain Filter Tabs -->
+      <div class="flex flex-wrap gap-2" id="domain-filters">
+        <button type="button" data-domain="all" class="tab-btn active px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 transition">ทั้งหมด (15)</button>
+        <button type="button" data-domain="1" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 transition">ด้านที่ 1 การจัดการเรียนรู้ (8)</button>
+        <button type="button" data-domain="2" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 transition">ด้านที่ 2 ส่งเสริมและสนับสนุน (4)</button>
+        <button type="button" data-domain="3" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 transition">ด้านที่ 3 พัฒนาตนเองและวิชาชีพ (3)</button>
+      </div>
+
+      <!-- Indicator Cards Container -->
+      <div id="standards-list" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- ==================== SECTION 4: CHALLENGE ISSUE ==================== -->
+    <section id="section-challenge" class="app-section hidden fade-in space-y-6">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-800 rounded-2xl p-6 sm:p-7 text-white shadow-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-semibold">
+              ส่วนที่ 2: ประเด็นท้าทายในการพัฒนาผลลัพธ์การเรียนรู้ของผู้เรียน (20 คะแนน)
+            </span>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold leading-snug">
+              การยกระดับผลสัมฤทธิ์ทางการเรียนรายวิชาศิลปะ ด้วยการจัดการเรียนรู้เชิงรุก ผ่านการประยุกต์ใช้กลไกของเกม (Game Mechanics) ร่วมกับกระบวนการ PLC ของนักเรียนชั้น ม.3
+            </h2>
+            <p class="text-emerald-100 text-sm">
+              รายวิชาเป้าหมาย: ศิลปะ 6 (ศ23102) ภาคเรียนที่ 2/2569 และ ศิลปะ 5 (ศ23101) ภาคเรียนที่ 1/2570 • โรงเรียนประณีตวิทยาคม
+            </p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1xx1LOlLN8b6FnRdjhOYjNcptFAM0gs1b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-semibold text-sm hover:bg-emerald-50 transition shrink-0 self-start lg:self-center shadow">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            เปิดโฟลเดอร์หลักฐานประเด็นท้าทาย
+          </a>
+        </div>
+      </div>
+
+      <!-- Problem Statement (2 Key Limitations) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm">1</div>
+            <h3 class="font-heading font-semibold text-slate-900">ลักษณะเฉพาะของเนื้อหารายวิชาศิลปะ</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            เนื้อหาภาคทฤษฎี (ทัศนธาตุ หลักองค์ประกอบศิลป์ แสงเงา ทฤษฎีสี และการวิจารณ์ศิลปะ) มีความเป็นนามธรรมสูง ผู้เรียนเชื่อมโยงสู่การปฏิบัติจริงได้ยาก เกิดความกังวล กลัวผิดพลาด และเบื่อหน่ายการบรรยายแบบเดิม
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">2</div>
+            <h3 class="font-heading font-semibold text-slate-900">บริบทด้านทรัพยากรของสถานศึกษา</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            โรงเรียนมีข้อจำกัดด้านงบประมาณและวัสดุอุปกรณ์ศิลปะเฉพาะทาง หากสอนแบบเดิมผู้เรียนจะขาดแรงบันดาลใจและขาดการมีส่วนร่วม จึงพลิกข้อจำกัดให้กลายเป็นกติกาของเกมที่ท้าทาย
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Game Mechanics Interactive Showcase -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-heading text-lg font-bold text-slate-900 mb-1">4 กลไกของเกม (Game Mechanics) ที่ปรับประยุกต์ใช้</h3>
+        <p class="text-sm text-slate-500 mb-4">ไม่ใช่แค่การเล่นเกมเพื่อความบันเทิง แต่ใช้จิตวิทยาการเรียนรู้ขับเคลื่อน Active Learning</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center mb-3">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-heading font-semibold text-emerald-950 text-sm">1. กลไกข้อจำกัดด้านทรัพยากร</h4>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">จำกัดให้ใช้เพียงแม่สี 3 สี (แดง เหลือง น้ำเงิน) บังคับให้วิเคราะห์และผสมสีสร้างค่าน้ำหนักแสงเงาด้วยตนเอง</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <div class="w-9 h-9 rounded-lg bg-teal-600 text-white flex items-center justify-center mb-3">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-heading font-semibold text-teal-950 text-sm">2. กลไกภารกิจไต่ระดับ</h4>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">ซอยย่อยทฤษฎีซับซ้อนเป็นภารกิจทีละขั้น: ฝึกสังเกต → วิเคราะห์แก้ปัญหา → สร้างสรรค์ผลงานจริง</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div class="w-9 h-9 rounded-lg bg-amber-600 text-white flex items-center justify-center mb-3">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-heading font-semibold text-amber-950 text-sm">3. กลไกข้อมูลย้อนกลับทันที</h4>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">ประเมินและสะท้อนผลระหว่างเพื่อนร่วมชั้น (Peer Feedback) ตามเกณฑ์รูบริกส์เพื่อปรับปรุงงานก่อนตัดสินผล</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+            <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center mb-3">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-heading font-semibold text-blue-950 text-sm">4. กลไกการมองเห็นความก้าวหน้า</h4>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">ระบบบันทึกคะแนนพัฒนาการการเรียนรู้ต่อเนื่อง เพื่อสร้างแรงจูงใจภายในและ Growth Mindset</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive PDCA + PLC Stepper -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h3 class="font-heading text-lg font-bold text-slate-900">วิธีดำเนินการผ่านวงจรคุณภาพ PDCA ร่วมกับ PLC</h3>
+          <span class="text-xs text-slate-500">คลิกแต่ละขั้นตอนเพื่อดูรายละเอียดการดำเนินงาน</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5" id="pdca-tabs">
+          <button type="button" data-pdca="P" class="pdca-btn px-4 py-3 rounded-xl font-heading font-semibold text-sm border transition bg-emerald-800 text-white border-emerald-800">P — Plan (วางแผน)</button>
+          <button type="button" data-pdca="D" class="pdca-btn px-4 py-3 rounded-xl font-heading font-semibold text-sm border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">D — Do (ปฏิบัติ)</button>
+          <button type="button" data-pdca="C" class="pdca-btn px-4 py-3 rounded-xl font-heading font-semibold text-sm border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">C — Check (ตรวจสอบ)</button>
+          <button type="button" data-pdca="A" class="pdca-btn px-4 py-3 rounded-xl font-heading font-semibold text-sm border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">A — Act (ปรับปรุง)</button>
+        </div>
+        <div id="pdca-content" class="p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed"></div>
+      </div>
+
+      <!-- Expected Outcomes & 5 Evidence Checklist -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-heading text-lg font-bold text-slate-900">ผลลัพธ์การพัฒนาที่คาดหวัง</h3>
+          <div>
+            <h4 class="font-heading text-sm font-semibold text-emerald-800 mb-2">ผลลัพธ์เชิงปริมาณ (3 ข้อ)</h4>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">1.</span><span>ม.3 ไม่น้อยกว่า <strong>ร้อยละ 80</strong> มีผลสัมฤทธิ์ศิลปะ (ศ23101, ศ23102) เฉลี่ยระดับ <strong>3.00 ขึ้นไป</strong></span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">2.</span><span>ม.3 ไม่น้อยกว่า <strong>ร้อยละ 80</strong> มีคะแนนแบบทดสอบหลังเรียนสูงกว่าก่อนเรียนทุกหน่วยการเรียนรู้</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">3.</span><span>ม.3 ไม่น้อยกว่า <strong>ร้อยละ 80</strong> ผ่านเกณฑ์ประเมินรูบริกส์ทักษะปฏิบัติระดับ <strong>"ดี" ขึ้นไป</strong></span></li>
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-slate-100">
+            <h4 class="font-heading text-sm font-semibold text-teal-800 mb-2">ผลลัพธ์เชิงคุณภาพ (3 ข้อ)</h4>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start gap-2"><span class="text-teal-600 font-bold">1.</span><span>บูรณาการทฤษฎีสู่ปฏิบัติ คิดวิเคราะห์ พลิกแพลง และแก้ปัญหาเฉพาะหน้าภายใต้กติกาเกมได้อย่างยั่งยืน</span></li>
+              <li class="flex items-start gap-2"><span class="text-teal-600 font-bold">2.</span><span>มีเจตคติที่ดีต่อวิชาศิลปะ มั่นใจ กล้าทดลอง และเกิด Growth Mindset มองความผิดพลาดเป็นโอกาสเรียนรู้</span></li>
+              <li class="flex items-start gap-2"><span class="text-teal-600 font-bold">3.</span><span>พัฒนาทักษะการทำงานเป็นทีม การสื่อสาร และการให้ข้อมูลสะท้อนกลับระหว่างเพื่อนอย่างสร้างสรรค์</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-heading text-lg font-bold text-slate-900">เช็กลิสต์หลักฐานประเด็นท้าทาย (5 รายการ)</h3>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full" id="challenge-check-badge">0 / 5</span>
+          </div>
+          <div id="challenge-evidence-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: SELF-EVALUATION CALCULATOR ==================== -->
+    <section id="section-evaluation" class="app-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">ตรงตามแบบประเมินผลการปฏิบัติงานของ ก.ค.ศ. (ตำแหน่งครู ยังไม่มีวิทยฐานะ)</span>
+          <h2 class="font-heading text-2xl font-bold text-slate-900 mt-1">ระบบคำนวณผลประเมินตนเอง 3 องค์ประกอบ (100 คะแนน)</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 edit-only">
+          <button type="button" id="export-csv-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 text-sm font-medium transition shadow-sm">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            ส่งออก CSV
+          </button>
+          <button type="button" id="reset-eval-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            รีเซ็ตค่าเริ่มต้น
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-sm font-medium text-slate-500">คะแนนประเมินตนเองรวมสุทธิ</div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="eval-total-score" class="font-heading text-4xl font-bold text-emerald-800">75.00</span>
+              <span class="text-slate-400 text-lg font-medium">/ 100 คะแนน</span>
+            </div>
+            <div class="mt-3">
+              <span id="eval-rating-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800">
+                ระดับ: ดี (70.00 – 79.99)
+              </span>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-slate-600">องค์ประกอบที่ 1 (เต็ม 80):</span>
+              <span class="font-bold text-slate-900" id="eval-comp1-display">60.00</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-500 pl-3">
+              <span>• ตอนที่ 1 มาตรฐานตำแหน่ง (60):</span>
+              <span id="eval-comp1-p1-display">45.00</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-500 pl-3">
+              <span>• ตอนที่ 2 ประเด็นท้าทาย (20):</span>
+              <span id="eval-comp1-p2-display">15.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">องค์ประกอบที่ 2 การมีส่วนร่วม (เต็ม 10):</span>
+              <span class="font-bold text-slate-900" id="eval-comp2-display">8.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">องค์ประกอบที่ 3 วินัย/จรรยาบรรณ (เต็ม 10):</span>
+              <span class="font-bold text-slate-900" id="eval-comp3-display">7.50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="font-heading font-semibold text-slate-900 mb-3">กราฟสรุปคะแนนเปรียบเทียบคะแนนเต็มแต่ละองค์ประกอบ</h3>
+          <div class="relative h-64">
+            <canvas id="evalChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Interactive Scoring Accordions / Panels -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Comp 1 Part 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-heading font-bold text-slate-900">องค์ประกอบที่ 1 ตอนที่ 1: มาตรฐานตำแหน่ง (60 คะแนน)</h3>
+              <p class="text-xs text-slate-500">ระดับ 1=ต่ำกว่าคาดหวังมาก, 2=ต่ำกว่าคาดหวัง, 3=ตามคาดหวัง, 4=สูงกว่าคาดหวัง</p>
+            </div>
+          </div>
+          <div id="eval-part1-inputs" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Comp 1 Part 2 + Comp 2 + Comp 3 -->
+        <div class="space-y-6">
+          <!-- Comp 1 Part 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-heading font-bold text-slate-900">องค์ประกอบที่ 1 ตอนที่ 2: ประเด็นท้าทาย (20 คะแนน)</h3>
+            <p class="text-xs text-slate-500">คำนวณจาก (คะแนนรวมเต็ม 40 × 20) ÷ 40 ตามแบบประเมิน</p>
+            <div id="eval-part2-inputs" class="space-y-3 pt-1"></div>
+          </div>
+
+          <!-- Comp 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-heading font-bold text-slate-900">องค์ประกอบที่ 2: การมีส่วนร่วมในการพัฒนาการศึกษา (10 คะแนน)</h3>
+            <p class="text-xs text-slate-500">ระดับความสำเร็จของงานที่ได้รับมอบหมาย (ระดับ 1–5 × ค่าน้ำหนัก 2)</p>
+            <select id="eval-comp2-select" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500">
+              <option value="5">ระดับ 5 — ปฏิบัติงานแล้วเสร็จ ร้อยละ 80.00 ขึ้นไป (10 คะแนน)</option>
+              <option value="4">ระดับ 4 — ปฏิบัติงานแล้วเสร็จ ร้อยละ 60.00 – 79.99 (8 คะแนน)</option>
+              <option value="3">ระดับ 3 — ปฏิบัติงานแล้วเสร็จ ร้อยละ 40.00 – 59.99 (6 คะแนน)</option>
+              <option value="2">ระดับ 2 — ปฏิบัติงานแล้วเสร็จ ร้อยละ 20.00 – 39.99 (4 คะแนน)</option>
+              <option value="1">ระดับ 1 — ปฏิบัติงานแล้วเสร็จ ร้อยละ 19.99 ลงมา (2 คะแนน)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comp 3 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-heading font-bold text-slate-900 mb-1">องค์ประกอบที่ 3: การรักษาวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ (10 คะแนน)</h3>
+        <p class="text-xs text-slate-500 mb-4">10 รายการ รายการละ 1–4 คะแนน (คะแนนรวม ÷ 4)</p>
+        <div id="eval-comp3-inputs" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: DRIVE DATABASE HUB ==================== -->
+    <section id="section-drive" class="app-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-slate-900">ศูนย์รวมฐานข้อมูล Google Drive & Google Sheets</h2>
+        <p class="text-sm text-slate-600">โฟลเดอร์เก็บหลักฐานและสเปรดชีตฐานข้อมูลทั้งหมดถูกสร้างไว้ในโฟลเดอร์ <code class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 text-xs">pa</code> เรียบร้อยแล้ว สามารถคลิกเปิดหรือคัดลอกลิงก์เพื่อนำไปสร้าง QR Code ให้คณะกรรมการสแกนได้ทันที</p>
+      </div>
+
+      <div id="drive-hub-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div class="text-sm text-emerald-950 leading-relaxed">
+          <strong>คำแนะนำการใช้งานวันประเมิน:</strong> อัปโหลดไฟล์แผนการสอน (PDF), ภาพถ่ายกิจกรรม, รูบริกส์, คลิปแรงบันดาลใจ และคลิปการสอนลงในโฟลเดอร์ย่อยทั้ง 5 หมวด จากนั้นปรับสิทธิ์แชร์โฟลเดอร์หลัก <strong>pa</strong> เป็น <em>"ทุกคนที่มีลิงก์สามารถดูได้ (Viewer)"</em> เพื่อให้คณะกรรมการทั้ง 3 ท่านคลิกเปิดดูจากเว็บไซต์นี้หรือสเปรดชีตฐานข้อมูลได้ทันที
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>แบบข้อตกลงในการพัฒนางาน (PA) ประจำปีงบประมาณ พ.ศ. 2570 • นายศรัณย์ กมลแย้มเสรี</div>
+      <div>โรงเรียนประณีตวิทยาคม • สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาจันทบุรี ตราด</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm shadow-xl">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">ดำเนินการเรียบร้อย</span>
+  </div>
+
+  <script>
+    // ==================== GROUNDED DATA ====================
+    const DRIVE_LINKS = {
+      root: 'https://drive.google.com/drive/folders/1ZVyub1vYC-qCSE50xIgC0G5pkcY0lbzM',
+      sheet: 'https://docs.google.com/spreadsheets/d/1ywSkVzBMqOlao5mKL143N981UKlesytMSjW_XfG3GK8/edit',
+      d1: 'https://drive.google.com/drive/folders/1cfMZVPRPqq9_MDR2zxMgD1TiHpj-u1Jg',
+      d2: 'https://drive.google.com/drive/folders/1ztLUGdOUCxIs0_WzFM9ZF3gvbzQ2dM2r',
+      d3: 'https://drive.google.com/drive/folders/1r2UiMFjqPi0FpTeY7s4I_HI5giTRssyA',
+      challenge: 'https://drive.google.com/drive/folders/1xx1LOlLN8b6FnRdjhOYjNcptFAM0gs1b',
+      official: 'https://drive.google.com/drive/folders/1bw6YTsIFZTow2MbtzkUrUvDAiYc3vkJA'
+    };
+
+    const WORKLOAD_DATA = {
+      '2569_2': {
+        title: 'ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569',
+        courses: [
+          { name: 'ศิลปะ 2', code: 'ศ21102', grade: 'ม.1', hours: 2, type: 'พื้นฐาน' },
+          { name: 'ศิลปะ 4', code: 'ศ22102', grade: 'ม.2', hours: 2, type: 'พื้นฐาน' },
+          { name: 'ศิลปะ 6', code: 'ศ23102', grade: 'ม.3', hours: 2, type: 'พื้นฐาน (ประเด็นท้าทาย)' },
+          { name: 'ศิลปะ 2', code: 'ศ31102', grade: 'ม.4', hours: 1, type: 'พื้นฐาน' },
+          { name: 'ศิลปะ 4', code: 'ศ32102', grade: 'ม.5', hours: 1, type: 'พื้นฐาน' },
+          { name: 'นาฏศิลป์ 2', code: 'ศ33102', grade: 'ม.6', hours: 1, type: 'พื้นฐาน' },
+          { name: 'การวาดเส้นสร้างสรรค์', code: 'ศ30201', grade: 'ม.4', hours: 3, type: 'เพิ่มเติม' },
+          { name: 'Sculpture', code: 'ศ30206', grade: 'ม.5', hours: 3, type: 'เพิ่มเติม' },
+          { name: 'แฟชั่นรักษ์โลก', code: 'ศ30210', grade: 'ม.6', hours: 3, type: 'เพิ่มเติม' },
+          { name: 'ลูกเสือ-เนตรนารี', code: 'กิจกรรมพัฒนาผู้เรียน', grade: 'ม.ต้น', hours: 1, type: 'กิจกรรม' },
+          { name: 'ชุมนุม', code: 'กิจกรรมพัฒนาผู้เรียน', grade: 'ม.1–ม.6', hours: 1, type: 'กิจกรรม' }
+        ]
+      },
+      '2570_1': {
+        title: 'ตารางสอน ภาคเรียนที่ 1 ปีการศึกษา 2570',
+        courses: [
+          { name: 'ศิลปะ 1', code: 'ศ21101', grade: 'ม.1', hours: 2, type: 'พื้นฐาน' },
+          { name: 'ศิลปะ 3', code: 'ศ22101', grade: 'ม.2', hours: 2, type: 'พื้นฐาน' },
+          { name: 'ศิลปะ 5', code: 'ศ23101', grade: 'ม.3', hours: 2, type: 'พื้นฐาน (ประเด็นท้าทาย)' },
+          { name: 'ศิลปะ 1', code: 'ศ31101', grade: 'ม.4', hours: 1, type: 'พื้นฐาน' },
+          { name: 'ศิลปะ 3', code: 'ศ32101', grade: 'ม.5', hours: 1, type: 'พื้นฐาน' },
+          { name: 'นาฏศิลป์ 1', code: 'ศ33101', grade: 'ม.6', hours: 1, type: 'พื้นฐาน' },
+          { name: 'การเขียนภาพสีน้ำ', code: 'ศ30202', grade: 'ม.4', hours: 3, type: 'เพิ่มเติม' },
+          { name: 'จิตรกรรมไทยวิวัฒน์', code: 'ศ30204', grade: 'ม.5', hours: 3, type: 'เพิ่มเติม' },
+          { name: 'มัณฑนศิลป์', code: 'ศ30208', grade: 'ม.6', hours: 3, type: 'เพิ่มเติม' },
+          { name: 'ลูกเสือ-เนตรนารี', code: 'กิจกรรมพัฒนาผู้เรียน', grade: 'ม.ต้น', hours: 1, type: 'กิจกรรม' },
+          { name: 'ชุมนุมศิลปะสร้างสรรค์', code: 'กิจกรรมพัฒนาผู้เรียน', grade: 'ม.1–ม.6', hours: 1, type: 'กิจกรรม' }
+        ]
+      }
+    };
+
+    const STANDARDS_DATA = [
+      { id: '1.1', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'สร้างและหรือพัฒนาหลักสูตร', task: 'จัดทำและพัฒนาหลักสูตรรายวิชาศิลปะและหน่วยการเรียนรู้ โดยปรับประยุกต์โครงสร้างหลักสูตรและคำอธิบายรายวิชาให้สอดคล้องบริบทสถานศึกษา ผู้เรียน และท้องถิ่น เน้นปฏิบัติจริง', outcome: 'ผู้เรียนมีความรู้และทักษะครบถ้วนตามมาตรฐานตัวชี้วัด นำไปประยุกต์สร้างสรรค์ผลงานและมีผลสัมฤทธิ์สูงขึ้น', indicator: 'ผู้เรียนร้อยละ 80 ผ่านเกณฑ์ตัวชี้วัด และมีผลการเรียนเฉลี่ยศิลปะ ≥ 3.00', target: '80%', evidence: 'โครงสร้างรายวิชา, คำอธิบายรายวิชา, บันทึกวิเคราะห์หลักสูตร', driveUrl: DRIVE_LINKS.d1 },
+      { id: '1.2', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'ออกแบบการจัดการเรียนรู้', task: 'ออกแบบ Active Learning โดยปรับประยุกต์การเรียนรู้โดยใช้เกมเป็นฐาน (GBL) เปลี่ยนเนื้อหาทฤษฎีศิลปะที่เป็นนามธรรมให้เป็นภารกิจท้าทาย', outcome: 'ผู้เรียนกระตือรือร้น พัฒนาทักษะศิลปะควบคู่การคิดวิเคราะห์ผ่านกลไกเกม และมีผลสัมฤทธิ์สูงขึ้น', indicator: 'ผู้เรียนร้อยละ 80 ผลงานระดับดีขึ้นไป และคะแนนหลังเรียนสูงกว่าก่อนเรียน', target: '80%', evidence: 'แผนการจัดการเรียนรู้เชิงรุกบูรณาการ GBL, บันทึกหลังสอน', driveUrl: DRIVE_LINKS.d1 },
+      { id: '1.3', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'จัดกิจกรรมการเรียนรู้', task: 'จัดกิจกรรมเชิงรุกและภารกิจเกมที่สอดคล้องความแตกต่างระหว่างบุคคล เปิดโอกาสลงมือปฏิบัติจริงและทำงานเป็นทีม', outcome: 'ผู้เรียนพัฒนาสมรรถนะเต็มศักยภาพ มีทักษะทำงานร่วมกัน รับผิดชอบ และมีส่วนร่วมอย่างมีความสุข', indicator: 'ผู้เรียนร้อยละ 80 ผ่านเกณฑ์ทักษะทำงานเป็นทีมและการมีส่วนร่วมระดับดีขึ้นไป', target: '80%', evidence: 'ภาพถ่ายกิจกรรมการสอน, ชิ้นงานจริงของนักเรียน, คลิปกิจกรรม', driveUrl: DRIVE_LINKS.d1 },
+      { id: '1.4', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'สร้างและหรือพัฒนาสื่อ นวัตกรรม เทคโนโลยีและแหล่งเรียนรู้', task: 'ปรับประยุกต์สื่อเทคโนโลยีดิจิทัลควบคู่กับสื่อนวัตกรรมเกมชุดภารกิจศิลปะ ให้ผู้เรียนฝึกฝนทักษะได้อย่างมีประสิทธิภาพ', outcome: 'ผู้เรียนใช้สื่อดิจิทัลควบคู่อุปกรณ์จริงสร้างสรรค์ผลงานศิลปะ และมีผลสัมฤทธิ์สูงขึ้น', indicator: 'ผู้เรียนร้อยละ 80 ใช้สื่อนวัตกรรมในการเรียนรู้ ผลงานผ่านเกณฑ์และผลสัมฤทธิ์สูงกว่าเกณฑ์', target: '80%', evidence: 'สื่อดิจิทัล, สื่อนวัตกรรมเกมชุดภารกิจศิลปะ, ทะเบียนสื่อ', driveUrl: DRIVE_LINKS.d1 },
+      { id: '1.5', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'วัดและประเมินผลการเรียนรู้', task: 'วัดและประเมินผลหลากหลายตามสภาพจริง พัฒนาเครื่องมือวัดผลและให้ข้อมูลสะท้อนกลับอย่างต่อเนื่อง', outcome: 'ผู้เรียนได้รับการประเมินเป็นธรรม ได้รับข้อมูลย้อนกลับเพื่อปรับปรุงชิ้นงานจนผ่านเกณฑ์มาตรฐาน', indicator: 'ผู้เรียนร้อยละ 80 ผ่านเกณฑ์รูบริกส์ระดับดีขึ้นไป และเกรดเฉลี่ยศิลปะ ≥ 3.00', target: '80%', evidence: 'แบบประเมินรูบริกส์ (Rubrics), แบบทดสอบก่อน-หลังเรียน, บันทึกคะแนน', driveUrl: DRIVE_LINKS.d1 },
+      { id: '1.6', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'ศึกษา วิเคราะห์ และสังเคราะห์ เพื่อแก้ปัญหาหรือพัฒนาการเรียนรู้', task: 'วิเคราะห์ผู้เรียนเป็นรายบุคคลเพื่อจำแนกกลุ่มความพร้อม และจัดทำวิจัยในชั้นเรียนเพื่อแก้ไขปัญหาตรงจุด', outcome: 'ผู้เรียนได้รับการแก้ไขปัญหาตรงจุด กลุ่มเป้าหมายได้รับการซ่อมเสริมจนผ่านเกณฑ์', indicator: 'ผู้เรียนกลุ่มเป้าหมายร้อยละ 80 มีพัฒนาการทักษะและคะแนนหลังวิจัยผ่านเกณฑ์', target: '80%', evidence: 'รายงานวิจัยในชั้นเรียน, บันทึกวิเคราะห์ผู้เรียนรายบุคคล, บันทึกหลังสอน', driveUrl: DRIVE_LINKS.d1 },
+      { id: '1.7', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'จัดบรรยากาศที่ส่งเสริมและพัฒนาผู้เรียน', task: 'ปรับประยุกต์พื้นที่ห้องปฏิบัติการศิลปะและสิ่งแวดล้อมรอบโรงเรียนให้เกิดกระบวนการคิด ทักษะชีวิต และนวัตกรรม', outcome: 'ผู้เรียนมีความสุข สนุกสนาน มีสมาธิ มีเจตคติที่ดี และกล้าแสดงออกทางความคิดริเริ่มสร้างสรรค์', indicator: 'ผู้เรียนร้อยละ 85 พึงพอใจต่อบรรยากาศการเรียนรู้ระดับดีขึ้นไป', target: '85%', evidence: 'ภาพถ่ายห้องปฏิบัติการศิลปะ, แบบประเมินความพึงพอใจ, ภาพจัดแสดงผลงาน', driveUrl: DRIVE_LINKS.d1 },
+      { id: '1.8', domain: '1', domainLabel: 'ด้านที่ 1 การจัดการเรียนรู้', title: 'อบรมและพัฒนาคุณลักษณะที่ดีของผู้เรียน', task: 'ปลูกฝังคุณธรรม จริยธรรม วินัย ความรับผิดชอบ ความซื่อสัตย์ ความอดทน และการเคารพกติกาผ่านกิจกรรมเกมและทีม', outcome: 'ผู้เรียนมีคุณธรรม วินัย รับผิดชอบ เคารพกติกา และเปิดกว้างชื่นชมความงามในผลงานผู้อื่น', indicator: 'ผู้เรียนร้อยละ 85 ผ่านเกณฑ์คุณลักษณะอันพึงประสงค์และสมรรถนะสำคัญระดับดีขึ้นไป', target: '85%', evidence: 'แบบประเมินคุณลักษณะอันพึงประสงค์, บันทึกกิจกรรมโฮมรูม', driveUrl: DRIVE_LINKS.d1 },
+      { id: '2.1', domain: '2', domainLabel: 'ด้านที่ 2 การส่งเสริมและสนับสนุน', title: 'จัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชา', task: 'จัดทำระบบบันทึกคะแนนเก็บ ผลการประเมินชิ้นงาน และสถิติผลสัมฤทธิ์รายวิชาศิลปะผ่านระบบดิจิทัลอย่างเป็นปัจจุบัน', outcome: 'ผู้เรียนได้รับการติดตามพัฒนาการอย่างรวดเร็วและนำผลไปวางแผนปรับปรุงตนเองได้ทันท่วงที', indicator: 'ผู้เรียนร้อยละ 100 มีข้อมูลครบถ้วน และร้อยละ 80 นำไปวางแผนพัฒนาตนเอง', target: '100%', evidence: 'ปพ.5, ระบบบันทึกคะแนนเก็บดิจิทัล, สถิติผลสัมฤทธิ์รายวิชาศิลปะ', driveUrl: DRIVE_LINKS.d2 },
+      { id: '2.2', domain: '2', domainLabel: 'ด้านที่ 2 การส่งเสริมและสนับสนุน', title: 'ดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน', task: 'นำข้อมูลแบบคัดกรองพฤติกรรม (SDQ), ความฉลาดทางอารมณ์ (EQ) และการออกเยี่ยมบ้านนักเรียนครบ 100% มาวิเคราะห์เชิงลึก', outcome: 'ผู้เรียนได้รับการดูแลรอบด้านตามสภาพจริง กลุ่มเสี่ยงได้รับการแก้ไขปัญหาอย่างทันท่วงที', indicator: 'ผู้เรียนร้อยละ 100 ได้รับการคัดกรอง/เยี่ยมบ้าน และกลุ่มเสี่ยงร้อยละ 100 มีพัฒนาการดีขึ้น', target: '100%', evidence: 'แบบคัดกรอง SDQ/EQ, รายงานการออกเยี่ยมบ้านนักเรียนครบ 100%', driveUrl: DRIVE_LINKS.d2 },
+      { id: '2.3', domain: '2', domainLabel: 'ด้านที่ 2 การส่งเสริมและสนับสนุน', title: 'ปฏิบัติงานทางวิชาการ และงานอื่นๆ ของสถานศึกษา', task: 'นำทักษะความเชี่ยวชาญทางทัศนศิลป์และการออกแบบปฏิบัติหน้าที่ฝ่ายบริหารงานทั่วไปและกิจกรรมส่งเสริมทักษะอาชีพ', outcome: 'สถานศึกษามีสภาพแวดล้อมและเวทีกิจกรรมสวยงามปลอดภัย ผู้เรียนได้เสริมสร้างทักษะชีวิตและอาชีพ', indicator: 'ผู้เรียนร้อยละ 80 ร่วมกิจกรรมทักษะอาชีพ และงานตามคำสั่งสำเร็จ 100%', target: '100%', evidence: 'คำสั่งมอบหมายงาน, รายงานฝ่ายบริหารงานทั่วไป, ภาพกิจกรรมทักษะอาชีพ', driveUrl: DRIVE_LINKS.d2 },
+      { id: '2.4', domain: '2', domainLabel: 'ด้านที่ 2 การส่งเสริมและสนับสนุน', title: 'ประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่าย', task: 'จัดประชุมผู้ปกครองชั้นเรียนและสร้างช่องทางสื่อสารออนไลน์ผ่าน Line Group ผู้ปกครองเพื่อดูแลนักเรียนใกล้ชิด', outcome: 'ผู้เรียนได้รับการดูแลสอดคล้องระหว่างบ้านและโรงเรียน ปัญหาได้รับการแก้ไขทันท่วงที', indicator: 'ผู้เรียนร้อยละ 85 ผ่านเกณฑ์พฤติกรรม และผู้ปกครองร้อยละ 90 มีส่วนร่วมสม่ำเสมอ', target: '90%', evidence: 'บันทึกประชุมผู้ปกครอง, ภาพหน้าจอการสื่อสารผ่าน Line Group ผู้ปกครอง', driveUrl: DRIVE_LINKS.d2 },
+      { id: '3.1', domain: '3', domainLabel: 'ด้านที่ 3 การพัฒนาตนเองและวิชาชีพ', title: 'พัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง', task: 'พัฒนาตนเองอย่างต่อเนื่องด้านทักษะภาษาไทย ภาษาอังกฤษ และเทคโนโลยีดิจิทัลเพื่อการศึกษา', outcome: 'ผู้เรียนได้รับการจัดการเรียนรู้ที่ทันสมัยและมีคุณภาพจากองค์ความรู้ใหม่ของครู', indicator: 'ผู้เรียนร้อยละ 80 พึงพอใจ และครูมีชั่วโมงพัฒนาตนเองครบ 100% ตามเกณฑ์ ก.ค.ศ.', target: '100%', evidence: 'วุฒิบัตร/เกียรติบัตรอบรม, แผนพัฒนาตนเอง (ID Plan), รายงานผลการอบรม', driveUrl: DRIVE_LINKS.d3 },
+      { id: '3.2', domain: '3', domainLabel: 'ด้านที่ 3 การพัฒนาตนเองและวิชาชีพ', title: 'มีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ (PLC)', task: 'ขับเคลื่อนวง PLC ร่วมกันออกแบบแผน Active Learning โดยใช้เกมเป็นฐาน สังเกตการสอน และสะท้อนคิด', outcome: 'ผู้เรียนได้รับการแก้ปัญหาและยกระดับผลสัมฤทธิ์ผ่านกระบวนการที่กลั่นกรองจากวง PLC', indicator: 'ผู้เรียนร้อยละ 80 มีผลสัมฤทธิ์ศิลปะสูงขึ้นหลังนำผลสรุปวง PLC มาปรับใช้', target: '80%', evidence: 'สมุดบันทึก PLC (Logbook), ภาพถ่ายประชุมวง PLC, บันทึกสังเกตการสอน', driveUrl: DRIVE_LINKS.d3 },
+      { id: '3.3', domain: '3', domainLabel: 'ด้านที่ 3 การพัฒนาตนเองและวิชาชีพ', title: 'นำความรู้ ความสามารถ ทักษะที่ได้มาใช้พัฒนาการเรียนรู้', task: 'สร้างสรรค์และปรับประยุกต์นวัตกรรม GBL ยกระดับผลสัมฤทธิ์ศิลปะและเผยแพร่สู่เพื่อนครูทั้งภายในและภายนอก', outcome: 'ผู้เรียนมีสมรรถนะคิดวิเคราะห์และสร้างสรรค์ศิลปะเป็นระบบ เกิดนวัตกรรมที่เป็นแบบอย่างได้', indicator: 'ผู้เรียนร้อยละ 80 ผ่านเกณฑ์คิดวิเคราะห์ เกรด ≥ 3.00 และเผยแพร่นวัตกรรม ≥ 1 รายการ', target: '80%', evidence: 'เอกสารนวัตกรรม GBL, หลักฐานการเผยแพร่ผลงานสู่เพื่อนครู/สถานศึกษา', driveUrl: DRIVE_LINKS.d3 }
+    ];
+
+    const CHALLENGE_EVIDENCES = [
+      { id: 'ch1', title: 'ไฟล์วิดีโอสภาพปัญหา ที่มา และแรงบันดาลใจ', spec: 'ความยาวไม่เกิน 15 นาที — เล่าข้อจำกัดทรัพยากรและความเป็นนามธรรมของเนื้อหาศิลปะ ม.3' },
+      { id: 'ch2', title: 'ไฟล์วิดีโอบันทึกการสอนจริงในชั้นเรียน ม.3', spec: 'ความยาวไม่เกิน 60 นาที (Take เดียวไม่ตัดต่อ) — Active Learning ด้วย Game Mechanics' },
+      { id: 'ch3', title: 'ไฟล์แผนการจัดการเรียนรู้ (PDF)', spec: 'แผนการสอนที่ใช้จริงและสอดคล้องกับคลิปวิดีโอบันทึกการสอน (ศ23102 / ศ23101)' },
+      { id: 'ch4', title: 'ไฟล์ผลลัพธ์การเรียนรู้และชิ้นงานนักเรียน ม.3', spec: 'ไฟล์ PDF นำเสนอผลงาน (ไม่เกิน 10 หน้า) หรือวิดีโอผลงานนักเรียน (ไม่เกิน 10 นาที)' },
+      { id: 'ch5', title: 'สถิติเปรียบเทียบผลสัมฤทธิ์และคะแนนรูบริกส์', spec: 'ตารางเปรียบเทียบ Pre-test / Post-test, คะแนนรูบริกส์ และร้อยละผู้เรียนที่ได้เกรด 3.00+' }
+    ];
+
+    const PDCA_DETAILS = {
+      P: {
+        title: 'ขั้นวางแผน (P - Plan: ออกแบบกลไกการเรียนรู้ร่วมกับ PLC)',
+        bullets: [
+          'วิเคราะห์มาตรฐานการเรียนรู้ ตัวชี้วัด และคำอธิบายรายวิชาศิลปะ ชั้น ม.3 (ศ23102 ภาคเรียน 2/2569 และ ศ23101 ภาคเรียน 1/2570)',
+          'ออกแบบแผน Active Learning บูรณาการกลไกของเกม 4 ด้าน (ข้อจำกัดแม่สี 3 สี, ภารกิจไต่ระดับ, ข้อมูลย้อนกลับทันทีด้วยรูบริกส์, การมองเห็นความก้าวหน้า)',
+          'นำแผนการจัดการเรียนรู้ กติกาเกม และเกณฑ์รูบริกส์เข้าตรวจสอบและกลั่นกรองผ่านวงสนทนา PLC เพื่อตรวจความสอดคล้องกับตัวชี้วัดและเวลา'
+        ]
+      },
+      D: {
+        title: 'ขั้นปฏิบัติ (D - Do: จัดการเรียนรู้จริงในชั้นเรียนตลอด 2 ภาคเรียน)',
+        bullets: [
+          'ระยะที่ 1 (ภาคเรียนที่ 2/2569 — ศ23102 ศิลปะ 6): ประยุกต์กลไกข้อจำกัดแม่สี 3 สีและภารกิจเชิงพื้นที่ นักเรียนสวมบทบาท "ผู้สร้างสรรค์" สำรวจพื้นที่จริงโรงเรียน และ "ผู้ตรวจสอบวิจารณ์" ใช้รูบริกส์สะท้อนผลให้เพื่อน',
+          'ระยะที่ 2 (ภาคเรียนที่ 1/2570 — ศ23101 ศิลปะ 5): ต่อยอดกลไกสืบเสาะถอดรหัสความรู้ (โครงสร้างภาพ องค์ประกอบ รูปแบบศิลปิน) ฝึกคิดวิเคราะห์ขั้นสูง',
+          'ดำเนินกิจกรรมเปิดชั้นเรียน (Open Class) ให้สมาชิกวง PLC ร่วมสังเกตการณ์การจัดการเรียนรู้และการตอบสนองต่อกลไกเกม'
+        ]
+      },
+      C: {
+        title: 'ขั้นตรวจสอบ (C - Check: ประเมินผลสัมฤทธิ์และการสะท้อนคิด)',
+        bullets: [
+          'วัดผลสัมฤทธิ์ทางการเรียนด้วยการทดสอบก่อนเรียน (Pre-test) และหลังเรียน (Post-test) ทุกหน่วยการเรียนรู้',
+          'ประเมินทักษะภาคปฏิบัติและกระบวนการคิดด้วยเกณฑ์รูบริกส์ (Rubrics Score) ตามสภาพจริงและแฟ้มสะสมผลงาน',
+          'ประเมินเจตคติ ความพึงพอใจ ความกระตือรือร้น และการสะท้อนคิดของผู้เรียน'
+        ]
+      },
+      A: {
+        title: 'ขั้นปรับปรุงและพัฒนา (A - Act: ถอดบทเรียนและต่อยอดผ่าน PLC)',
+        bullets: [
+          'นำผลคะแนนสอบ ผลการประเมินชิ้นงาน และบันทึกหลังสอนเข้าสู่วง PLC เพื่อร่วมกันถอดบทเรียนและวิเคราะห์ผู้เรียนรายบุคคล',
+          'นำข้อเสนอแนะจากเพื่อนครูมาปรับปรุงกติกาเกมให้ยืดหยุ่น รองรับความแตกต่างระหว่างบุคคล และจัดซ่อมเสริมกลุ่มเป้าหมาย',
+          'สรุปเป็นแนวปฏิบัติที่ดี (Best Practice) ในการยกระดับผลสัมฤทธิ์รายวิชาศิลปะเพื่อเผยแพร่ในวงการวิชาชีพ'
+        ]
+      }
+    };
+
+    const COMP3_ITEMS = [
+      'ยึดมั่นในสถาบันหลักของประเทศ อันได้แก่ ชาติ ศาสนา พระมหากษัตริย์ และการปกครองระบอบประชาธิปไตยฯ',
+      'มีความซื่อสัตย์ สุจริต มีจิตสำนึกที่ดี มีความรับผิดชอบต่อหน้าที่และต่อผู้เกี่ยวข้อง',
+      'มีความกล้าคิด กล้าตัดสินใจ กล้าแสดงออก และกระทำในสิ่งที่ถูกต้อง ชอบธรรม',
+      'มีจิตอาสา จิตสาธารณะ มุ่งประโยชน์ส่วนรวม โดยไม่คำนึงถึงประโยชน์ส่วนตนหรือพวกพ้อง',
+      'มุ่งผลสัมฤทธิ์ของงาน มุ่งมั่นในการปฏิบัติงานอย่างเต็มกำลังความสามารถโดยคำนึงถึงคุณภาพการศึกษา',
+      'ปฏิบัติหน้าที่อย่างเป็นธรรมและไม่เลือกปฏิบัติ',
+      'ดำรงตนเป็นแบบอย่างที่ดีและรักษาภาพลักษณ์ของข้าราชการครูและบุคลากรทางการศึกษา',
+      'เคารพศักดิ์ศรีความเป็นมนุษย์ คำนึงถึงสิทธิเด็ก และยอมรับความแตกต่างของบุคคล',
+      'ยึดถือและปฏิบัติตามจรรยาบรรณของวิชาชีพ',
+      'มีวินัยและการรักษาวินัย'
+    ];
+
+    const DRIVE_HUB_ITEMS = [
+      { title: 'โฟลเดอร์หลัก: pa', desc: 'โฟลเดอร์หลักรวมฐานข้อมูล PA ปีงบประมาณ 2570 ทั้งหมด', url: DRIVE_LINKS.root, icon: 'folder-root', badge: 'โฟลเดอร์หลัก', color: 'emerald' },
+      { title: 'สเปรดชีตฐานข้อมูล PA 2570', desc: 'ฐานข้อมูล 4 แท็บ (ข้อมูลพื้นฐาน, 15 ตัวชี้วัด, ประเด็นท้าทาย, คำนวณคะแนน 3 องค์ประกอบ)', url: DRIVE_LINKS.sheet, icon: 'table-2', badge: 'Google Sheets', color: 'green' },
+      { title: '01_ด้านที่1_การจัดการเรียนรู้', desc: 'แผนการสอน GBL, สื่อนวัตกรรม, รูบริกส์, วิจัยในชั้นเรียน, ภาพถ่ายกิจกรรม (1.1–1.8)', url: DRIVE_LINKS.d1, icon: 'book-open', badge: '8 ตัวชี้วัด', color: 'teal' },
+      { title: '02_ด้านที่2_การส่งเสริมและสนับสนุน', desc: 'ปพ.5, ระบบคะแนนดิจิทัล, SDQ/EQ, เยี่ยมบ้าน 100%, ฝ่ายบริหารทั่วไป, Line ผู้ปกครอง (2.1–2.4)', url: DRIVE_LINKS.d2, icon: 'users', badge: '4 ตัวชี้วัด', color: 'cyan' },
+      { title: '03_ด้านที่3_การพัฒนาตนเองและวิชาชีพ', desc: 'วุฒิบัตรอบรม, ID Plan, สมุดบันทึก PLC, หลักฐานการเผยแพร่นวัตกรรม GBL (3.1–3.3)', url: DRIVE_LINKS.d3, icon: 'graduation-cap', badge: '3 ตัวชี้วัด', color: 'blue' },
+      { title: '04_ประเด็นท้าทาย_GameMechanics_PLC', desc: 'คลิปแรงบันดาลใจ ≤15 นาที, คลิปสอน ≤60 นาที, แผน PDF, ชิ้นงาน ม.3, สถิติ Pre/Post-test', url: DRIVE_LINKS.challenge, icon: 'sparkles', badge: 'ประเด็นท้าทาย', color: 'amber' },
+      { title: '05_แบบประเมินและเอกสารราชการ', desc: 'บันทึกข้อความ บค.0257/2569, แบบ PA 1, แบบ PA 2 และแบบประเมิน 3 องค์ประกอบ', url: DRIVE_LINKS.official, icon: 'file-check', badge: 'เอกสารราชการ', color: 'slate' }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'pa2570_saran_state_v1';
+
+    function getDefaultState() {
+      const p1 = {};
+      STANDARDS_DATA.forEach(s => { p1[s.id] = 3; });
+      const c3 = {};
+      COMP3_ITEMS.forEach((_, idx) => { c3[idx] = 3; });
+      return {
+        checkedEvidence: {}, // { '1.1': true, 'ch1': true, ... }
+        evalPart1: p1,       // 1..4 per indicator
+        evalPart2: { method: 3, quant: 3, qual: 3 }, // 1..4 each
+        evalComp2: 4,        // 1..5
+        evalComp3: c3        // 1..4 per item
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(getDefaultState(), parsed);
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted iframes
+      }
+    }
+
+    let state = loadState();
+    let currentSection = 'overview';
+    let currentSemester = '2569_2';
+    let currentDomainFilter = 'all';
+    let currentPdca = 'P';
+    let workloadChartInstance = null;
+    let evalChartInstance = null;
+
+    // ==================== TOAST HELPER ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`คัดลอกลิงก์ "${label}" แล้ว`);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`คัดลอกลิงก์ "${label}" แล้ว`);
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกได้อัตโนมัติ');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchSection(sectionId) {
+      currentSection = sectionId;
+      document.querySelectorAll('.app-section').forEach(el => {
+        el.classList.toggle('hidden', el.id !== `section-${sectionId}`);
+      });
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.dataset.section === sectionId;
+        btn.classList.toggle('bg-emerald-50', isActive);
+        btn.classList.toggle('text-emerald-800', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('text-slate-600', !isActive);
+      });
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileNav) mobileNav.classList.add('hidden');
+
+      if (sectionId === 'workload') renderWorkloadChart();
+      if (sectionId === 'evaluation') renderEvalChart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== READINESS PROGRESS ====================
+    function updateReadinessUI() {
+      const total = STANDARDS_DATA.length + CHALLENGE_EVIDENCES.length; // 20
+      let checked = 0;
+      STANDARDS_DATA.forEach(s => { if (state.checkedEvidence[s.id]) checked++; });
+      let chChecked = 0;
+      CHALLENGE_EVIDENCES.forEach(c => { if (state.checkedEvidence[c.id]) { checked++; chChecked++; } });
+
+      const pct = Math.round((checked / total) * 100);
+      const pctEl = document.getElementById('overview-readiness-pct');
+      const barEl = document.getElementById('overview-readiness-bar');
+      const cntEl = document.getElementById('overview-readiness-count');
+      const chBadge = document.getElementById('challenge-check-badge');
+
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (cntEl) cntEl.textContent = `เช็กแล้ว ${checked} / ${total} รายการหลักฐาน`;
+      if (chBadge) chBadge.textContent = `${chChecked} / ${CHALLENGE_EVIDENCES.length}`;
+    }
+
+    // ==================== WORKLOAD RENDER ====================
+    function renderWorkload() {
+      const data = WORKLOAD_DATA[currentSemester];
+      document.getElementById('workload-table-title').textContent = data.title;
+      const tbody = document.getElementById('workload-tbody');
+      tbody.innerHTML = data.courses.map(c => {
+        const badgeClass = c.type.includes('ประเด็นท้าทาย')
+          ? 'bg-amber-100 text-amber-800'
+          : c.type === 'เพิ่มเติม'
+          ? 'bg-teal-100 text-teal-800'
+          : c.type === 'กิจกรรม'
+          ? 'bg-slate-100 text-slate-700'
+          : 'bg-emerald-50 text-emerald-800';
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-5 py-3 font-medium text-slate-900">
+              ${c.name}
+              <span class="ml-2 inline-block px-2 py-0.5 rounded text-[11px] font-medium ${badgeClass}">${c.type}</span>
+            </td>
+            <td class="px-5 py-3 text-slate-600">${c.code}</td>
+            <td class="px-5 py-3 text-slate-600">${c.grade}</td>
+            <td class="px-5 py-3 text-right font-semibold text-slate-900">${c.hours}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.semester-btn').forEach(btn => {
+        const active = btn.dataset.semester === currentSemester;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-emerald-900', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+
+      if (currentSection === 'workload') renderWorkloadChart();
+    }
+
+    function renderWorkloadChart() {
+      const canvas = document.getElementById('workloadChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (workloadChartInstance) workloadChartInstance.destroy();
+      workloadChartInstance = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: ['สอนพื้นฐานศิลปะ (9 ชม.)', 'สอนเพิ่มเติมศิลปะ (9 ชม.)', 'กิจกรรมพัฒนาผู้เรียน (2 ชม.)', 'งานส่งเสริมฯ PLC (5 ชม.)', 'ฝ่ายบริหารทั่วไป (5 ชม.)', 'นโยบายทักษะอาชีพ (1 ชม.)'],
+          datasets: [{
+            data: [9, 9, 2, 5, 5, 1],
+            backgroundColor: ['#064e3b', '#059669', '#34d399', '#0d9488', '#0284c7', '#d97706'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Sarabun', size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // ==================== STANDARDS RENDER ====================
+    function renderStandards() {
+      const searchVal = (document.getElementById('standards-search')?.value || '').trim().toLowerCase();
+      const filtered = STANDARDS_DATA.filter(item => {
+        const matchDomain = currentDomainFilter === 'all' || item.domain === currentDomainFilter;
+        const text = `${item.id} ${item.title} ${item.task} ${item.outcome} ${item.indicator} ${item.evidence}`.toLowerCase();
+        const matchSearch = !searchVal || text.includes(searchVal);
+        return matchDomain && matchSearch;
+      });
+
+      const container = document.getElementById('standards-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">ไม่พบตัวชี้วัดที่ตรงกับคำค้นหา</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isChecked = !!state.checkedEvidence[item.id];
+        const domainBadge = item.domain === '1'
+          ? 'bg-emerald-100 text-emerald-800'
+          : item.domain === '2'
+          ? 'bg-teal-100 text-teal-800'
+          : 'bg-blue-100 text-blue-800';
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${isChecked ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} shadow-sm transition">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${domainBadge}">ตัวชี้วัด ${item.id}</span>
+                  <span class="text-xs text-slate-500">${item.domainLabel}</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">เป้าหมาย ${item.target}</span>
+                </div>
+                <h3 class="font-heading text-base sm:text-lg font-bold text-slate-900">${item.title}</h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label class="edit-only inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border ${isChecked ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'} text-xs font-semibold cursor-pointer transition">
+                  <input type="checkbox" class="evidence-checkbox sr-only" data-ev-id="${item.id}" ${isChecked ? 'checked' : ''} />
+                  <span>${isChecked ? '✓ เตรียมหลักฐานแล้ว' : 'ยังไม่เช็กหลักฐาน'}</span>
+                </label>
+                <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold transition">
+                  <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                  เปิดโฟลเดอร์
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 pt-4 border-t border-slate-100 text-sm">
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase mb-1">งาน (Tasks)</div>
+                <p class="text-slate-700 leading-relaxed">${item.task}</p>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase mb-1">ผลลัพธ์ (Outcomes)</div>
+                <p class="text-slate-700 leading-relaxed">${item.outcome}</p>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase mb-1">ตัวชี้วัด (Indicators)</div>
+                <p class="text-slate-700 leading-relaxed">${item.indicator}</p>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+              <span class="font-semibold text-emerald-800">เอกสารร่องรอยที่ต้องเตรียม:</span>
+              <span>${item.evidence}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // ==================== CHALLENGE ISSUE RENDER ====================
+    function renderPdca() {
+      const info = PDCA_DETAILS[currentPdca];
+      document.getElementById('pdca-content').innerHTML = `
+        <h4 class="font-heading font-bold text-emerald-900 text-base mb-3">${info.title}</h4>
+        <ul class="space-y-2">
+          ${info.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0"></span><span>${b}</span></li>`).join('')}
+        </ul>
+      `;
+      document.querySelectorAll('.pdca-btn').forEach(btn => {
+        const active = btn.dataset.pdca === currentPdca;
+        btn.classList.toggle('bg-emerald-800', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-emerald-800', active);
+        btn.classList.toggle('bg-slate-50', !active);
+        btn.classList.toggle('text-slate-700', !active);
+        btn.classList.toggle('border-slate-200', !active);
+      });
+    }
+
+    function renderChallengeEvidences() {
+      const list = document.getElementById('challenge-evidence-list');
+      list.innerHTML = CHALLENGE_EVIDENCES.map((ev, idx) => {
+        const checked = !!state.checkedEvidence[ev.id];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border ${checked ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-slate-50/50'} cursor-pointer hover:border-emerald-300 transition">
+            <input type="checkbox" class="evidence-checkbox mt-1 w-4 h-4 accent-emerald-700 rounded" data-ev-id="${ev.id}" ${checked ? 'checked' : ''} />
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-slate-900">${idx + 1}. ${ev.title}</div>
+              <div class="text-xs text-slate-600 mt-0.5">${ev.spec}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // ==================== EVALUATION CALCULATOR ====================
+    function calculateScores() {
+      let p1Sum = 0;
+      STANDARDS_DATA.forEach(s => { p1Sum += Number(state.evalPart1[s.id] || 3); });
+
+      // Part 2: method (level 1-4 -> 5, 10, 15, 20), quant (2.5, 5, 7.5, 10), qual (2.5, 5, 7.5, 10)
+      // Converted to base 20 via: (rawSum * 20) / 40
+      const methodPts = Number(state.evalPart2.method || 3) * 5;
+      const quantPts = Number(state.evalPart2.quant || 3) * 2.5;
+      const qualPts = Number(state.evalPart2.qual || 3) * 2.5;
+      const p2Raw = methodPts + quantPts + qualPts;
+      const p2Score = (p2Raw * 20) / 40;
+
+      const comp1 = p1Sum + p2Score; // max 80
+      const comp2 = Number(state.evalComp2 || 4) * 2; // max 10
+
+      let c3Raw = 0;
+      COMP3_ITEMS.forEach((_, idx) => { c3Raw += Number(state.evalComp3[idx] || 3); });
+      const comp3 = c3Raw / 4; // max 10
+
+      const total = comp1 + comp2 + comp3;
+
+      let level = 'ปรับปรุง (59.99 ลงมา)';
+      let badgeClass = 'bg-rose-100 text-rose-800';
+      if (total >= 90) {
+        level = 'ดีเด่น (90.00 ขึ้นไป)';
+        badgeClass = 'bg-emerald-100 text-emerald-900';
+      } else if (total >= 80) {
+        level = 'ดีมาก (80.00 – 89.99)';
+        badgeClass = 'bg-teal-100 text-teal-900';
+      } else if (total >= 70) {
+        level = 'ดี (70.00 – 79.99)';
+        badgeClass = 'bg-blue-100 text-blue-900';
+      } else if (total >= 60) {
+        level = 'พอใช้ (60.00 – 69.99)';
+        badgeClass = 'bg-amber-100 text-amber-900';
+      }
+
+      return { p1Sum, p2Score, comp1, comp2, comp3, total, level, badgeClass };
+    }
+
+    function updateEvalUI() {
+      const s = calculateScores();
+      document.getElementById('eval-total-score').textContent = s.total.toFixed(2);
+      const badge = document.getElementById('eval-rating-badge');
+      badge.textContent = `ระดับ: ${s.level}`;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold ${s.badgeClass}`;
+
+      document.getElementById('eval-comp1-display').textContent = s.comp1.toFixed(2);
+      document.getElementById('eval-comp1-p1-display').textContent = s.p1Sum.toFixed(2);
+      document.getElementById('eval-comp1-p2-display').textContent = s.p2Score.toFixed(2);
+      document.getElementById('eval-comp2-display').textContent = s.comp2.toFixed(2);
+      document.getElementById('eval-comp3-display').textContent = s.comp3.toFixed(2);
+
+      if (currentSection === 'evaluation') renderEvalChart();
+    }
+
+    function renderEvalInputs() {
+      // Part 1
+      const p1Container = document.getElementById('eval-part1-inputs');
+      p1Container.innerHTML = STANDARDS_DATA.map(item => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm">
+          <div class="min-w-0">
+            <span class="font-bold text-emerald-800">${item.id}</span>
+            <span class="text-slate-700 ml-1">${item.title}</span>
+          </div>
+          <select class="eval-p1-select rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold shrink-0" data-ind="${item.id}">
+            ${[1, 2, 3, 4].map(v => `<option value="${v}" ${Number(state.evalPart1[item.id]) === v ? 'selected' : ''}>ระดับ ${v} (${v} คะแนน)</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      // Part 2
+      const p2Fields = [
+        { key: 'method', label: '1. วิธีดำเนินการ (เต็ม 20)', mult: 5 },
+        { key: 'quant', label: '2.1 ผลลัพธ์เชิงปริมาณ (เต็ม 10)', mult: 2.5 },
+        { key: 'qual', label: '2.2 ผลลัพธ์เชิงคุณภาพ (เต็ม 10)', mult: 2.5 }
+      ];
+      document.getElementById('eval-part2-inputs').innerHTML = p2Fields.map(f => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm">
+          <span class="font-medium text-slate-800">${f.label}</span>
+          <select class="eval-p2-select rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold" data-key="${f.key}">
+            ${[1, 2, 3, 4].map(v => `<option value="${v}" ${Number(state.evalPart2[f.key]) === v ? 'selected' : ''}>ระดับ ${v} (${(v * f.mult).toFixed(1)})</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      // Comp 2
+      document.getElementById('eval-comp2-select').value = String(state.evalComp2);
+
+      // Comp 3
+      document.getElementById('eval-comp3-inputs').innerHTML = COMP3_ITEMS.map((text, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+          <span class="text-slate-700"><strong>${idx + 1}.</strong> ${text}</span>
+          <select class="eval-c3-select rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold shrink-0" data-idx="${idx}">
+            ${[1, 2, 3, 4].map(v => `<option value="${v}" ${Number(state.evalComp3[idx]) === v ? 'selected' : ''}>${v} คะแนน</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+
+      updateEvalUI();
+    }
+
+    function renderEvalChart() {
+      const canvas = document.getElementById('evalChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const s = calculateScores();
+      if (evalChartInstance) evalChartInstance.destroy();
+      evalChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['ตอนที่ 1: มาตรฐานตำแหน่ง', 'ตอนที่ 2: ประเด็นท้าทาย', 'องค์ประกอบที่ 2: มีส่วนร่วม', 'องค์ประกอบที่ 3: วินัย/จรรยาบรรณ'],
+          datasets: [
+            {
+              label: 'คะแนนประเมินตนเอง',
+              data: [s.p1Sum, s.p2Score, s.comp2, s.comp3],
+              backgroundColor: ['#059669', '#d97706', '#0284c7', '#7c3aed'],
+              borderRadius: 6
+            },
+            {
+              label: 'คะแนนเต็ม',
+              data: [60, 20, 10, 10],
+              backgroundColor: '#e2e8f0',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 65 }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { family: 'Sarabun', size: 12 } } }
+          }
+        }
+      });
+    }
+
+    function exportEvaluationCsv() {
+      const s = calculateScores();
+      const rows = [
+        ['หมวดการประเมิน', 'คะแนนเต็ม', 'คะแนนประเมินตนเอง'],
+        ['องค์ประกอบที่ 1 ตอนที่ 1: มาตรฐานตำแหน่ง (15 ตัวชี้วัด)', '60', s.p1Sum.toFixed(2)],
+        ['องค์ประกอบที่ 1 ตอนที่ 2: ประเด็นท้าทาย (Game Mechanics + PLC)', '20', s.p2Score.toFixed(2)],
+        ['องค์ประกอบที่ 2: การมีส่วนร่วมในการพัฒนาการศึกษา', '10', s.comp2.toFixed(2)],
+        ['องค์ประกอบที่ 3: การรักษาวินัย คุณธรรม จริยธรรม และจรรยาบรรณ', '10', s.comp3.toFixed(2)],
+        ['คะแนนรวมสุทธิ', '100', s.total.toFixed(2)],
+        ['ระดับผลการประเมิน', '', s.level]
+      ];
+      const csvContent = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'PA2570_SelfEvaluation_Saran.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สรุปคะแนนประเมินตนเอง (CSV) แล้ว');
+    }
+
+    // ==================== DRIVE HUB RENDER ====================
+    function renderDriveHub() {
+      const grid = document.getElementById('drive-hub-grid');
+      grid.innerHTML = DRIVE_HUB_ITEMS.map(item => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4 hover:border-emerald-300 transition">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${item.badge}</span>
+            </div>
+            <h3 class="font-heading font-bold text-slate-900 text-base">${item.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 text-xs font-semibold transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              เปิดใน Drive
+            </a>
+            <button type="button" class="copy-drive-btn px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition" data-url="${item.url}" data-label="${item.title}">
+              คัดลอกลิงก์
+            </button>
+          </div>
+        </div>
+      `).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Nav links
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.addEventListener('click', () => switchSection(btn.dataset.section));
+      });
+
+      // Jump cards on overview
+      document.querySelectorAll('.jump-card').forEach(btn => {
+        btn.addEventListener('click', () => switchSection(btn.dataset.jump));
+      });
+
+      // Mobile menu toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('hidden');
+      });
+
+      // Presentation mode toggle
+      document.getElementById('presentation-toggle').addEventListener('click', () => {
+        const active = document.body.classList.toggle('presentation-mode');
+        const label = document.getElementById('presentation-toggle-label');
+        label.textContent = active ? 'ออกจากโหมดนำเสนอ' : 'โหมดนำเสนอ';
+        showToast(active ? 'เปิดโหมดนำเสนอสำหรับคณะกรรมการแล้ว' : 'กลับสู่โหมดจัดการข้อมูลแล้ว');
+      });
+
+      // Semester switcher
+      document.querySelectorAll('.semester-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSemester = btn.dataset.semester;
+          renderWorkload();
+        });
+      });
+
+      // Domain filter tabs
+      document.querySelectorAll('#domain-filters .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentDomainFilter = btn.dataset.domain;
+          document.querySelectorAll('#domain-filters .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderStandards();
+        });
+      });
+
+      // Search input
+      document.getElementById('standards-search').addEventListener('input', renderStandards);
+
+      // PDCA tabs
+      document.querySelectorAll('.pdca-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPdca = btn.dataset.pdca;
+          renderPdca();
+        });
+      });
+
+      // Delegated checkbox & evaluation listeners
+      document.body.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target.classList.contains('evidence-checkbox')) {
+          const evId = target.dataset.evId;
+          state.checkedEvidence[evId] = target.checked;
+          saveState();
+          updateReadinessUI();
+          renderStandards();
+          renderChallengeEvidences();
+        } else if (target.classList.contains('eval-p1-select')) {
+          state.evalPart1[target.dataset.ind] = Number(target.value);
+          saveState();
+          updateEvalUI();
+        } else if (target.classList.contains('eval-p2-select')) {
+          state.evalPart2[target.dataset.key] = Number(target.value);
+          saveState();
+          updateEvalUI();
+        } else if (target.id === 'eval-comp2-select') {
+          state.evalComp2 = Number(target.value);
+          saveState();
+          updateEvalUI();
+        } else if (target.classList.contains('eval-c3-select')) {
+          state.evalComp3[target.dataset.idx] = Number(target.value);
+          saveState();
+          updateEvalUI();
+        }
+      });
+
+      // Delegated copy link buttons
+      document.body.addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-drive-btn');
+        if (btn) {
+          copyText(btn.dataset.url, btn.dataset.label);
+        }
+      });
+
+      // Export & Reset buttons
+      document.getElementById('export-csv-btn').addEventListener('click', exportEvaluationCsv);
+      document.getElementById('reset-eval-btn').addEventListener('click', () => {
+        const fresh = getDefaultState();
+        state.evalPart1 = fresh.evalPart1;
+        state.evalPart2 = fresh.evalPart2;
+        state.evalComp2 = fresh.evalComp2;
+        state.evalComp3 = fresh.evalComp3;
+        saveState();
+        renderEvalInputs();
+        showToast('รีเซ็ตคะแนนประเมินเป็นค่าเริ่มต้นแล้ว');
+      });
+
+      // Initial renders
+      renderWorkload();
+      renderStandards();
+      renderPdca();
+      renderChallengeEvidences();
+      renderEvalInputs();
+      renderDriveHub();
+      updateReadinessUI();
+      switchSection('overview');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
